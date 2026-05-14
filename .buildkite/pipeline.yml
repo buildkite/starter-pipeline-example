@@ -1,16 +1,30 @@
+# steps:
+#   - command: "./src/flaky.sh"
+#     retry:
+#       automatic:
+#         - exit_status: 1
+#           limit: 3
+# steps:
+#   - label: "My Test"
+#     if: build.env("TEST_VAR_CUSTOM") == null
+#     command:
+#       - "python3 ./src/run.py"
+#     agents:
+#       - "fixture=${MY_FIXTURE}"
+#       - "queue=question"
+#     artifact_paths:
+#       - "_files/*"
+
+# steps:
+#   - label: "My Test"
+#     command: "echo Testing agent selection with MY_FIXTURE=${MY_FIXTURE}"
+#     agents:
+#       - "fixture=${MY_FIXTURE}"
+#       - "queue=testqueue"
+
 steps:
-  - label: ":construction_worker: Build"
-    command: echo "Build the rocket"
-    key: build
-
-  - label: ":white_check_mark: Test"
-    command: echo "Test the rocket"
-    key: test
-    depends_on: build
-
-  - label: ":rocket: Deploy"
-    command: |
-      echo "Launch the rocket"
-      cat .buildkite/annotation.md | buildkite-agent annotate --style "success"
-    key: deploy
-    depends_on: test
+  - label: "Test retry status"
+    command: "exit 1"
+    retry:
+      automatic:
+        limit: 3

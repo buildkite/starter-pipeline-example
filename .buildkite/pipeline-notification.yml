@@ -1,0 +1,6 @@
+steps:
+  - label: ":construction_worker: Build"
+    command: echo "Build the rocket"
+    env:
+      MY_VAR: "test_env_var"
+      ANOTHER_VAR: "test_env_another"
